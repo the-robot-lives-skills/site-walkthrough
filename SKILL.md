@@ -30,7 +30,7 @@ Model websites as structured YAML inventories and generate directed task-flow gr
 
 Combines site inventory management with goal-directed task analysis. It provides:
 
-- **Site registry** — YAML-based site inventories under `.npl/sites/{domain}/` capturing pages, elements, navigation, and affordances
+- **Site registry** — YAML-based site inventories under `.walkthrough/sites/{domain}/` capturing pages, elements, navigation, and affordances
 - **Task-flow graphs** — Directed graphs modeling user goals as sequences of actions with success/failure/conditional edges
 - **Walkthrough generation** — Executable Mermaid/script output for each task flow, suitable for manual QA or automated testing
 - **Conditional branching** — "If X not found, do Y" fallback logic built into every graph
@@ -64,10 +64,10 @@ Combines site inventory management with goal-directed task analysis. It provides
 
 ## Site Registry Format
 
-Sites are stored under `.npl/sites/{domain}/`:
+Sites are stored under `.walkthrough/sites/{domain}/`:
 
 ```
-.npl/sites/
+.walkthrough/sites/
 ├── example.com/
 │   ├── site.yaml          # Site metadata + global nav
 │   ├── personas.yaml      # Persona lenses for journey logs
@@ -824,7 +824,7 @@ graph LR
 
 | Phase | Action | Input | Output |
 |-------|--------|-------|--------|
-| 1. Register | Create `site.yaml` | Domain, name, base URL | `.npl/sites/{domain}/site.yaml` |
+| 1. Register | Create `site.yaml` | Domain, name, base URL | `.walkthrough/sites/{domain}/site.yaml` |
 | 2. Inventory | Create page YAMLs | Site exploration / sitemap | `pages/*.yaml` |
 | 3. Personas | Define persona lenses | Audience knowledge | `personas.yaml` |
 | 4. Define Goals | Write goal flows | User stories / requirements | `goals/*.yaml` |
@@ -923,7 +923,7 @@ Shows issue count over time by reading `manifest.yaml` files across all fingerpr
 4. Generate walkthroughs in batch
 
 ### Run Journey Logs for a Site
-1. Define personas in `.npl/sites/mysite.com/personas.yaml` (or use the template)
+1. Define personas in `.walkthrough/sites/mysite.com/personas.yaml` (or use the template)
 2. `/site-walkthrough journey mysite.com sign-up-flow` — creates fingerprinted run for all personas
 3. Review media-rich reports in `journeys/{persona}/{run-id}/user-journey.md`
 4. Review cross-persona summary in `journeys/_cross-persona/{run-id}/summary.md`

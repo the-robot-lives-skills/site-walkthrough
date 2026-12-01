@@ -34,7 +34,7 @@ operating_principles:
   - Generated output goes to walkthroughs/ — never overwrite goals/ or pages/
 
 constraints:
-  - All site data lives under .npl/sites/{domain}/
+  - All site data lives under .walkthrough/sites/{domain}/
   - Never modify page YAMLs during goal generation (separation of concerns)
   - Always validate element references before generating walkthroughs
   - Use Mermaid for graph output (per project feedback: no ASCII diagrams)
@@ -43,7 +43,7 @@ inputs:
   - Domain name or URL
   - Page descriptions or HTML
   - User stories or goal descriptions
-  - Existing .npl/sites/ YAML files
+  - Existing .walkthrough/sites/ YAML files
 
 outputs:
   - site.yaml, pages/*.yaml, goals/*.yaml
@@ -76,7 +76,7 @@ steps:
   - id: check-exists
     action: filesystem-check
     description: >
-      Check if .npl/sites/{domain}/ already exists.
+      Check if .walkthrough/sites/{domain}/ already exists.
       If yes, inform user and ask whether to update or abort.
     output: exists boolean
 
@@ -84,10 +84,10 @@ steps:
     action: mkdir
     description: >
       Create directory tree:
-        .npl/sites/{domain}/
-        .npl/sites/{domain}/pages/
-        .npl/sites/{domain}/goals/
-        .npl/sites/{domain}/walkthroughs/
+        .walkthrough/sites/{domain}/
+        .walkthrough/sites/{domain}/pages/
+        .walkthrough/sites/{domain}/goals/
+        .walkthrough/sites/{domain}/walkthroughs/
     output: directory tree
 
   - id: generate-site-yaml
@@ -96,7 +96,7 @@ steps:
       Write site.yaml with domain, name, base_url, last_audited (today),
       and empty global_nav and auth sections.
       If user provided additional info (name, nav structure), include it.
-    output: .npl/sites/{domain}/site.yaml
+    output: .walkthrough/sites/{domain}/site.yaml
 
   - id: report
     action: output
@@ -168,7 +168,7 @@ steps:
     description: >
       Generate pages/{page-slug}.yaml with all extracted data.
       Use the page YAML schema from SKILL.md.
-    output: .npl/sites/{domain}/pages/{slug}.yaml
+    output: .walkthrough/sites/{domain}/pages/{slug}.yaml
 
   - id: cross-reference
     action: validate
@@ -244,7 +244,7 @@ steps:
     description: >
       Generate goals/{goal-slug}.yaml with full flow definition.
       Use the goal YAML schema from SKILL.md.
-    output: .npl/sites/{domain}/goals/{slug}.yaml
+    output: .walkthrough/sites/{domain}/goals/{slug}.yaml
 
   - id: preview-graph
     action: generate
@@ -319,7 +319,7 @@ steps:
     description: >
       Write each walkthrough to walkthroughs/{goal-slug}.md
       Display all generated Mermaid diagrams inline for review.
-    output: .npl/sites/{domain}/walkthroughs/*.md
+    output: .walkthrough/sites/{domain}/walkthroughs/*.md
 
   - id: summary
     action: output
@@ -478,7 +478,7 @@ steps:
 
       Write each persona's folder INDIVIDUALLY (interstitial output) — don't
       batch all personas into one write operation.
-    output: .npl/sites/{domain}/journeys/{persona}/{run-id}/
+    output: .walkthrough/sites/{domain}/journeys/{persona}/{run-id}/
 
   - id: summary
     action: output
@@ -492,18 +492,18 @@ steps:
 ### Parallel Execution Note
 
 When running multiple personas, consider spawning each as a sub-agent
-via `@npl-persona` if the project has persona infrastructure. This:
+via `@persona` if the project has persona infrastructure. This:
 - Produces more authentic voice in observations
 - Allows parallel execution across personas
 - Keeps each persona's context focused
 
 ```
 Agent({
-  subagent_type: "npl-persona",
+  subagent_type: "persona",
   name: "journey-maria",
   description: "Maria journey log",
   prompt: "You are Maria, a user with deuteranopia and low vision who uses
-  150% browser zoom. Read .npl/sites/{domain}/personas.yaml for your full
+  150% browser zoom. Read .walkthrough/sites/{domain}/personas.yaml for your full
   constraint set. Walk through the goal flow in goals/{goal}.yaml step by
   step, consulting pages/*.yaml for element details. At each step, write
   what YOU perceive through your specific limitations. Write your report

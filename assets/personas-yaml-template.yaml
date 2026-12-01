@@ -1,5 +1,5 @@
 # Persona Lenses Template
-# Copy to .npl/sites/{domain}/personas.yaml and customize
+# Copy to .walkthrough/sites/{domain}/personas.yaml and customize
 
 personas:
   - id: visual-accessibility-user

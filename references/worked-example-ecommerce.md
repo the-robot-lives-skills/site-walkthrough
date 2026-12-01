@@ -18,7 +18,7 @@ End-to-end walkthrough of registering a fictional ecommerce site, inventorying p
 
 Creates:
 ```
-.npl/sites/greenthumb.shop/
+.walkthrough/sites/greenthumb.shop/
 ├── site.yaml
 ├── pages/
 ├── goals/
@@ -590,7 +590,7 @@ personas:
 All personas run together and share one fingerprinted run ID: `20260528-143022-a7b3` (`{YYYYMMDD}-{HHmmss}-{4-char-hash}`). Each run creates a versioned report folder:
 
 ```
-.npl/sites/greenthumb.shop/journeys/
+.walkthrough/sites/greenthumb.shop/journeys/
 ├── maria-low-vision/
 │   └── 20260528-143022-a7b3/
 │       ├── user-journey.md      # Media-rich observations

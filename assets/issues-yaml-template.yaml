@@ -1,5 +1,5 @@
 # Issue Tracker Template
-# Copy to .npl/sites/{domain}/issues.yaml
+# Copy to .walkthrough/sites/{domain}/issues.yaml
 
 issues: []
   # - id: ISS-001

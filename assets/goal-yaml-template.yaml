@@ -1,5 +1,5 @@
 # Goal Flow Template
-# Copy to .npl/sites/{domain}/goals/{goal-slug}.yaml and fill in
+# Copy to .walkthrough/sites/{domain}/goals/{goal-slug}.yaml and fill in
 
 goal: goal-slug
 description: "What the user wants to accomplish"

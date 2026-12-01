@@ -144,8 +144,8 @@ graph TD
 
 5 personas covers most issue categories. More than 8 personas per site usually produces diminishing returns — overlap increases and reports become unwieldy.
 
-## Integrating with NPL Personas
+## Integrating with External Persona Agents
 
-If the project uses `.npl/persona/` definitions (the team roster), journey log personas are a DIFFERENT concept. Team personas are AI collaborators; journey personas are simulated end-users.
+If the project uses `.walkthrough/personas/` definitions (the team roster), journey log personas are a DIFFERENT concept. Team personas are AI collaborators; journey personas are simulated end-users.
 
-However, you can spawn an `@npl-persona` agent to roleplay a journey persona if you want deeper, more creative observations. The journey log YAML provides the constraints; the persona agent provides the voice.
+However, you can spawn an `@persona` agent to roleplay a journey persona if you want deeper, more creative observations. The journey log YAML provides the constraints; the persona agent provides the voice.

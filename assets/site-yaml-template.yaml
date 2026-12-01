@@ -1,5 +1,5 @@
 # Site Registration Template
-# Copy to .npl/sites/{domain}/site.yaml and fill in
+# Copy to .walkthrough/sites/{domain}/site.yaml and fill in
 
 domain: example.com
 name: "Site Name"

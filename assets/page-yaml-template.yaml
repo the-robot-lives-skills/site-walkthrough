@@ -1,5 +1,5 @@
 # Page Inventory Template
-# Copy to .npl/sites/{domain}/pages/{page-slug}.yaml and fill in
+# Copy to .walkthrough/sites/{domain}/pages/{page-slug}.yaml and fill in
 
 page: page-slug
 url_pattern: /path
